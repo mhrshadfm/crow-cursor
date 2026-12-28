@@ -1,0 +1,31 @@
+# The program is in Releases, not in the source
+/White Crow/
+/release/
+*.exe
+*.zip
+
+# Only on my PC
+/READ ME.txt
+/previews/
+/source/v1/
+/build/
+crow settings.txt
+/social-preview.png
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Windows, macOS and editors
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vs/
+.vscode/
+.idea/
+
+# Secrets
+.env
+*.pem
+*.key

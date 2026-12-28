@@ -1,0 +1,7 @@
+* text=auto
+*.ps1 text eol=crlf
+"docs/READ ME.txt" -text
+source/sprites/*.txt -text
+*.png binary
+*.gif binary
+*.ico binary

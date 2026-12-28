@@ -1,0 +1,19 @@
+WHITE CROW, version 7.3
+by @mhrshadfm    https://github.com/mhrshadfm/crow-cursor
+
+Start:   unzip this folder somewhere you want to keep it, then double-click WhiteCrow.exe
+         If Windows says "Windows protected your PC": More info > Run anyway (the program isn't code-signed).
+Stop:    right-click the crow near the clock > Exit. The normal pointers come back.
+
+Menu (right-click the crow near the clock, maybe behind the ^ arrow)
+  When the mouse rests   the 23 things he sometimes does between his walks. Tick the ones you want.
+                         "Show me all of these now" plays them one after another (about 100 seconds).
+  Carry things with      his feet or his beak
+  Little extras          signs, happy landing, window edges, getting tired, losing a feather, magnifying glass
+                         "Also replaces pointers he doesn't know": off, because some tools, such as a
+                         brush, use the pointer to show their size
+  Pause, Start with Windows, Exit
+
+If a crow is ever left on screen after a crash: start WhiteCrow.exe again and choose Exit.
+
+Remove:  untick "Start with Windows", choose Exit, delete this folder.
