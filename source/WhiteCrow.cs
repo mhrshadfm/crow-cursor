@@ -868,7 +868,8 @@ class CrowApp : ApplicationContext
     Director show; long checkAt; bool paused, beak = true; readonly bool[] extra = { true, true, true, true, true, true, false }, may = new bool[Act.All.Length];
     static readonly string[] Keys = { "signs", "happy", "pull", "tired", "feather", "zoom", "unknown" };
     static readonly string[] Names = { "Holds up a sign: red for \"no\", green + for \"copy\"", "Hops and shakes his feathers after a drop", "Pulls window edges", "Gets tired on a long carry", "Loses a feather when you shake him", "Holds a magnifying glass for zooming", "Also replaces pointers he doesn't know (brushes, tools)" };
-    static string SettingsFile { get { return Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), "crow settings.txt"); } }
+    static string Own { get { return typeof(CrowApp).Assembly.Location; } }      // not Application.ExecutablePath: that turns "%20" in a folder's name into a space
+    static string SettingsFile { get { return Path.Combine(Path.GetDirectoryName(Own), "crow settings.txt"); } }
     void ReadSettings()
     {
         for (int i = 0; i < may.Length; i++) may[i] = true;
@@ -885,7 +886,7 @@ class CrowApp : ApplicationContext
     /// "Start with Windows" was switched on for a crow in another folder: from now on it starts this one.
     public static void Moved()
     {
-        try { using (RegistryKey k = Registry.CurrentUser.OpenSubKey(RunKey, true)) { string own = "\"" + Application.ExecutablePath + "\""; if (k != null && k.GetValue(RunName) != null && !own.Equals(k.GetValue(RunName) as string, StringComparison.OrdinalIgnoreCase)) k.SetValue(RunName, own); } }
+        try { using (RegistryKey k = Registry.CurrentUser.OpenSubKey(RunKey, true)) { string own = "\"" + Own + "\""; if (k != null && k.GetValue(RunName) != null && !own.Equals(k.GetValue(RunName) as string, StringComparison.OrdinalIgnoreCase)) k.SetValue(RunName, own); } }
         catch (Exception x) { if (!(x is UnauthorizedAccessException || x is System.Security.SecurityException || x is IOException)) throw; }
     }
     public CrowApp(EventWaitHandle quitSignal)
@@ -911,7 +912,7 @@ class CrowApp : ApplicationContext
         auto.Click += delegate
         {
             using (RegistryKey k = Registry.CurrentUser.CreateSubKey(RunKey))
-                if (auto.Checked) k.DeleteValue(RunName, false); else k.SetValue(RunName, "\"" + Application.ExecutablePath + "\"");
+                if (auto.Checked) k.DeleteValue(RunName, false); else k.SetValue(RunName, "\"" + Own + "\"");
         };
         menu.Popup += delegate { using (RegistryKey k = Registry.CurrentUser.OpenSubKey(RunKey)) auto.Checked = k != null && k.GetValue(RunName) != null; };
         exit.Click += delegate { ExitThread(); };
