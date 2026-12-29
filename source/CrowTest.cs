@@ -663,7 +663,12 @@ static class CrowTest
             m[m.Count - 1].PerformClick(); tray.Dispose();
         }
         File.Delete(file);
+        // asked to close from outside, as "taskkill" without /f does: a message to one of his windows
+        CrowApp asked = new CrowApp(new EventWaitHandle(false, EventResetMode.AutoReset)); ((System.Windows.Forms.Timer)typeof(CrowApp).GetField("timer", f).GetValue(asked)).Stop(); Form window = (Form)typeof(Director).GetField("ghost", f).GetValue(typeof(CrowApp).GetField("show", f).GetValue(asked)); bool left = false, late = false; asked.ThreadExit += delegate { left = !late; };
+        using (System.Windows.Forms.Timer enough = new System.Windows.Forms.Timer()) { enough.Interval = 3000; enough.Tick += delegate { late = true; asked.ExitThread(); }; enough.Start(); PostMessageW(window.Handle, 0x10, IntPtr.Zero, IntPtr.Zero); Application.Run(asked); }
+        Check(left, "asked to close by Windows or another program: goes properly and puts the normal pointers back");
     }
+    [DllImport("user32.dll")] static extern bool PostMessageW(IntPtr w, uint m, IntPtr a, IntPtr b);
     static void Nudge() { Point c = Cursor.Position; Cursor.Position = new Point(c.X + 1, c.Y); Cursor.Position = c; }
     static void See(string dir)                                         // when is the pointer really on screen? Steps are marked by the window's corner colour.
     {

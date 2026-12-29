@@ -860,7 +860,7 @@ class Known
     }
 }
 
-class CrowApp : ApplicationContext
+class CrowApp : ApplicationContext, IMessageFilter
 {
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run", RunName = "CrowPointer";      // the old name, so that "Start with Windows" from before still works
     readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
@@ -918,7 +918,7 @@ class CrowApp : ApplicationContext
         menu.MenuItems.AddRange(new MenuItem[] { idle, carry, extras, new MenuItem("-"), pause, auto, new MenuItem("-"), exit });
         using (Stream s = Sprites.Open("crow.ico")) tray.Icon = new Icon(s, SystemInformation.SmallIconSize);
         tray.Text = "White Crow"; tray.ContextMenu = menu; tray.Visible = true;
-        timer.Interval = 15; timer.Tick += Tick; timer.Start();
+        timer.Interval = 15; timer.Tick += Tick; timer.Start(); Application.AddMessageFilter(this);
     }
     void Load(int pointer) { if (show != null) show.Dispose(); show = new Director(pointer, Environment.TickCount); Apply(); }
     void Tick(object s, EventArgs e)
@@ -934,7 +934,9 @@ class CrowApp : ApplicationContext
         show.Frame(mouse, now);
         int pause = show.Covering ? 10 : 15; if (timer.Interval != pause) timer.Interval = pause;
     }
-    protected override void ExitThreadCore() { timer.Stop(); tray.Visible = false; show.Dispose(); Native.RestoreAll(); base.ExitThreadCore(); }
+    /// Windows or another program asks him to close, for example "taskkill" without /f: only one of his hidden windows hears it, but it means all of him.
+    public bool PreFilterMessage(ref Message m) { if (m.Msg != 0x10) return false; ExitThread(); return true; }
+    protected override void ExitThreadCore() { Application.RemoveMessageFilter(this); timer.Stop(); tray.Visible = false; show.Dispose(); Native.RestoreAll(); base.ExitThreadCore(); }
 }
 
 static class Program
