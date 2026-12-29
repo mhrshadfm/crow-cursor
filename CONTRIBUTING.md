@@ -31,7 +31,7 @@ powershell -ExecutionPolicy Bypass -File source\build.ps1 -Test CrowTest.exe
 'turning','walking','wings','clicking','carrying','text','plus','ideas','zooming','pointers','acts','idle','menu','signs' | ForEach-Object { .\CrowTest.exe $_ }
 ```
 
-Each group ends with `PASS` or `FAIL`. The tests use a pretend mouse, so your real pointer stays as it is.
+Each group ends with `PASS` or `FAIL`. The tests use a pretend mouse, but `signs` turns your real pointer into the crow for a moment, and `signs` and `menu` put the normal pointers back when they finish. If your own White Crow is running, close it first.
 
 ## Please keep
 
