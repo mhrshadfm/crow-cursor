@@ -173,6 +173,10 @@ powershell -ExecutionPolicy Bypass -File source\build.ps1 -Test CrowTest.exe
 
 Each group ends with `PASS` or `FAIL`.
 
+## Contributing
+
+Found a bug or have an idea? [CONTRIBUTING.md](CONTRIBUTING.md) explains how to report it, run the project from source and send a change.
+
 ## Author & License
 
 - **Creator & Owner:** [@mhrshadfm](https://www.instagram.com/mhrshadfm/)
