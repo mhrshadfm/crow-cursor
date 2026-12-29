@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question or idea
+    url: https://github.com/mhrshadfm/crow-cursor/discussions
+    about: Ask about White Crow or suggest something new
