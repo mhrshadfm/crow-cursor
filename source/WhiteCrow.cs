@@ -446,6 +446,7 @@ class Crow
         if (still) { if (acting) Stop(now); else nextAct = Math.Max(nextAct, now + 2500); return Pin("sit"); }
         if (!acting)
         {
+            while (due.Count > 0 && !May[due.Peek()]) due.Dequeue();     // unticked while he was showing them
             if (due.Count > 0) nextAct = Math.Min(nextAct, Math.Max(lastMove + 700, ended + 500)); if (now < nextAct) return Pin("sit");
             Plan(); acting = true; stepEnd = now; 
         }

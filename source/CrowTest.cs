@@ -243,6 +243,8 @@ static class CrowTest
         Check(one && only.Count == 0, "only does what is ticked; with nothing ticked he just looks around");
         Sim p = new Sim(6); p.C.May[2] = p.C.May[9] = false; p.Run(1000, 0, 0); p.C.Parade(); string row = ""; int now = -1; p.Seen = delegate(Sim q, Look l) { int d = q.C.Doing; if (d >= 0 && d != now) row += d + " "; now = d; }; long t0 = p.T; p.Run(1000, 0, 0); p.Step(8, 0); while ((p.C.Due > 0 || p.C.Acting) && p.T - t0 < 400000) p.Step(0, 0);
         Check(row == "0 1 3 4 5 6 7 8 10 11 12 13 14 15 16 17 18 19 20 21 22 ", "\"Show me all of these now\": every ticked one in order, " + (p.T - t0) / 1000 + " s, going on after the mouse is moved once: " + row);
+        p = new Sim(6); p.Run(1000, 0, 0); p.C.Parade(); while (p.C.Doing != 1) p.Step(0, 0); foreach (int off in new int[] { 2, 4, 5 }) p.C.May[off] = false; row = ""; now = 1; p.Seen = delegate(Sim q, Look l) { int d = q.C.Doing; if (d >= 0 && d != now) row += d + " "; now = d; }; while (now != 7) p.Step(0, 0);
+        for (int i = 0; i < 23; i++) p.C.May[i] = false; while (p.C.Acting) p.Step(0, 0); row += "| "; now = -1; p.Run(60000, 0, 0); Check(row == "3 6 7 | " && p.C.Due == 0, "unticking some of them, then all, while he shows them: he leaves those out: " + row);
     }
     static void Store()                                                 // half an hour alone at the biggest pointer: the drawn pointers he keeps stay few
     {
