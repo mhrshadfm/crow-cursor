@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in White Crow doesn't work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thank you for reporting a problem. Please check first that you use the [latest version](https://github.com/mhrshadfm/crow-cursor/releases/latest)."
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened?"
+      description: "And what did you expect instead?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How can I make it happen again?"
+      description: "Step by step, starting from opening it"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "White Crow version"
+      placeholder: "For example 7.3.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: "Windows version"
+      options:
+        - "Windows 11"
+        - "Windows 10"
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: "Which app were you using?"
+      placeholder: "For example Chrome, Word or a game"
+    validations:
+      required: false
+  - type: input
+    id: scale
+    attributes:
+      label: "Pointer size and display scaling"
+      placeholder: "For example pointer size 2, scaling 150%"
+    validations:
+      required: false
+  - type: textarea
+    id: more
+    attributes:
+      label: "Screenshots or anything else"
+      description: "You can drag pictures into this box"
+    validations:
+      required: false
