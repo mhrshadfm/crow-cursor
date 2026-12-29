@@ -164,7 +164,7 @@ crow-cursor/
 
 ## Testing
 
-The tests use a pretend mouse and pretend time, so they don't touch your real pointer.
+The tests use a pretend mouse and pretend time. Only two groups touch your real pointer: `signs` turns it into the crow for a moment, and both `signs` and `menu` put the normal pointers back when they finish. If your own White Crow is running, close it first.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File source\build.ps1 -Test CrowTest.exe

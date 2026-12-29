@@ -1,4 +1,5 @@
-// Checks for the crow. Everything except "live" uses simulated mouse input and simulated time.
+// Checks for the crow. The groups listed in README.md use simulated mouse input and simulated time; of those, "signs" and "menu" also change the real pointers for a moment.
+// The others ("live", "applive", "zoomlive", "drag", "see", "hang", "crash" ...) work with the real pointer and are meant to be watched.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
