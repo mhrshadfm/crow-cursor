@@ -648,9 +648,20 @@ static class CrowTest
         }
         File.WriteAllLines(file, o.ToArray());
     }
+    static void Folders()                                               // a copy in folders with awkward names: are his settings looked for beside him?
+    {
+        string top = Path.Combine(Path.GetTempPath(), "crow test " + Process.GetCurrentProcess().Id), wrong = ""; foreach (string name in new string[] { "his folder", "White%20Crow", "100%25 #1", "\u06A9\u0644\u0627\u063A" })
+        {
+            string dir = Path.Combine(top, name), exe = Path.Combine(dir, "CrowTest.exe"); Directory.CreateDirectory(dir); File.Copy(typeof(CrowTest).Assembly.Location, exe); File.WriteAllText(Path.Combine(dir, "here"), "");
+            ProcessStartInfo i = new ProcessStartInfo(exe, "beside"); i.UseShellExecute = false; i.CreateNoWindow = true; using (Process p = Process.Start(i)) { p.WaitForExit(); if (p.ExitCode != 0) wrong += ", not in \"" + name + "\""; }
+        }
+        Directory.Delete(top, true); Check(wrong == "", "keeps his settings beside him, whatever the folder is called" + wrong);
+    }
+    static void Beside() { string file = (string)typeof(CrowApp).GetProperty("SettingsFile", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).GetValue(null, null); Check(File.Exists(Path.Combine(Path.GetDirectoryName(file), "here")), file); }
     static void MenuTest()
     {
-        System.Reflection.BindingFlags f = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance; string file = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Application.ExecutablePath), "crow settings.txt"); if (File.Exists(file)) File.Delete(file);
+        Folders();
+        System.Reflection.BindingFlags f = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance; string file = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(typeof(CrowTest).Assembly.Location), "crow settings.txt"); if (File.Exists(file)) File.Delete(file);
         for (int round = 0; round < 2; round++)
         {
             CrowApp app = new CrowApp(new EventWaitHandle(false, EventResetMode.AutoReset)); NotifyIcon tray = (NotifyIcon)typeof(CrowApp).GetField("tray", f).GetValue(app); Menu.MenuItemCollection m = tray.ContextMenu.MenuItems; MenuItem idle = m[0], feet = m[1].MenuItems[0], beak = m[1].MenuItems[1];
@@ -718,7 +729,7 @@ static class CrowTest
     {
         Native.SetProcessDPIAware(); Stopwatch w = Stopwatch.StartNew(); Console.WriteLine(a[0].ToUpper());
         art = new Sprites(a[0] == "demo" || a[0].StartsWith("show") ? 64 : a[0] == "live" || a[0] == "drag" ? Sprites.WantedPointer() : 32);
-        if (a[0] == "turning") Turning(); if (a[0] == "store") Store(); if (a[0] == "showrest") ShowRest(a[1], int.Parse(a[2]), int.Parse(a[3])); if (a[0] == "walking") Walking(); if (a[0] == "wings") Wings(); if (a[0] == "clicking") Clicking(); if (a[0] == "carrying") Carrying(); if (a[0] == "ideas") Ideas(); if (a[0] == "zooming") Pointers(true); if (a[0] == "pointers") Pointers(false); if (a[0] == "acts") Acts(); if (a[0] == "signs") Signs(); if (a[0] == "showacts") ShowActs(a[1]); if (a[0] == "showpointers") ShowPointers(a[1]); if (a[0] == "applive") AppLive(a[1], a[2], a[3]); if (a[0] == "prints") Prints(a); if (a[0] == "known") KnownTest(a[1]); if (a[0] == "zoomlive") ZoomLive(a[1], a[2], a[3]); if (a[0] == "edges") Edges(a[1]); if (a[0] == "glasses") Glasses(a); if (a[0] == "show") Show(a[1]); if (a[0] == "labels") Labels(a[1], a[2]); if (a[0] == "plus") Plus(); if (a[0] == "drag") Drag(a[1], a.Length > 2); if (a[0] == "hang") Hang(); if (a[0] == "see") See(a[1]); if (a[0] == "crash") Crash(a[1]); if (a[0] == "menu") MenuTest(); if (a[0] == "text") Text(); if (a[0] == "idle") Idle(); if (a[0] == "live") Live(); if (a[0] == "demo") Demo(a[1], a.Length > 2);
+        if (a[0] == "turning") Turning(); if (a[0] == "store") Store(); if (a[0] == "showrest") ShowRest(a[1], int.Parse(a[2]), int.Parse(a[3])); if (a[0] == "walking") Walking(); if (a[0] == "wings") Wings(); if (a[0] == "clicking") Clicking(); if (a[0] == "carrying") Carrying(); if (a[0] == "ideas") Ideas(); if (a[0] == "zooming") Pointers(true); if (a[0] == "pointers") Pointers(false); if (a[0] == "acts") Acts(); if (a[0] == "signs") Signs(); if (a[0] == "showacts") ShowActs(a[1]); if (a[0] == "showpointers") ShowPointers(a[1]); if (a[0] == "applive") AppLive(a[1], a[2], a[3]); if (a[0] == "prints") Prints(a); if (a[0] == "known") KnownTest(a[1]); if (a[0] == "zoomlive") ZoomLive(a[1], a[2], a[3]); if (a[0] == "edges") Edges(a[1]); if (a[0] == "glasses") Glasses(a); if (a[0] == "show") Show(a[1]); if (a[0] == "labels") Labels(a[1], a[2]); if (a[0] == "plus") Plus(); if (a[0] == "drag") Drag(a[1], a.Length > 2); if (a[0] == "hang") Hang(); if (a[0] == "see") See(a[1]); if (a[0] == "crash") Crash(a[1]); if (a[0] == "menu") MenuTest(); if (a[0] == "beside") Beside(); if (a[0] == "text") Text(); if (a[0] == "idle") Idle(); if (a[0] == "live") Live(); if (a[0] == "demo") Demo(a[1], a.Length > 2);
         Console.WriteLine((bad == 0 ? "  PASS" : "  FAILED " + bad) + " in " + w.ElapsedMilliseconds + " ms"); return bad;
     }
 }
